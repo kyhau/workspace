@@ -177,6 +177,8 @@ alias update-brew-packages='brew upgrade && brew cleanup'
 
 alias update-copilot-cli='npm install -g @github/copilot'
 
+alias update-cursor-cli='cursor-agent update --channel cursor'
+
 alias update-dev-env='bash ${WORKSPACE_REPO_HOME}/macos/update-dev-env.sh'
 
 alias update-git-sizer='bash ${WORKSPACE_REPO_HOME}/tools/git/install_git_sizer.sh'
