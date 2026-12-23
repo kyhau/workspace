@@ -32,45 +32,47 @@ app_list=(
 
   ## docker related
   # dive
-  # docker  # Docker. For Docker Desktop, use cast_app_list.
+  # docker  # Docker. For Docker Desktop, use cask_app_list.
   # lazydocker
 
   ## k8s related
-  helm
-  kubectl
+  # helm
   # k9s
   # kops
   # krew
+  # kubectl
   # kubectx
   # minikube
   # skaffold
 )
 
-cast_app_list=(
-  amazon-q  # Amazon Q
+cask_app_list=(
   cursor
   cursor-cli
-  docker  # Docker Desktop
+  docker-desktop  # Docker Desktop (the cask was renamed from docker)
   github  # GitHub Desktop
+  kiro-cli
   lens
   visual-studio-code@insiders
   # windsurf  # Windsurf
 )
 
-# Check if the app is installed and install it if it is not with brew
+# Install each formula with brew if brew has not installed it, otherwise upgrade it.
+# Ask brew, not the shell: a command found on PATH may not come from brew (curl is
+# provided by macOS), and `brew upgrade` fails for a package brew does not manage.
 for app in "${app_list[@]}"; do
-  if ! command -v "$app" &> /dev/null; then
-    brew install "$app"
-  else
+  if brew list --formula "$app" &> /dev/null; then
     brew upgrade "$app"
+  else
+    brew install "$app"
   fi
 done
 
-# Check if the app is installed and install it if it is not with brew
-for app in "${cast_app_list[@]}"; do
-  if ! command -v "$app" &> /dev/null; then
-    brew install --cask "$app"
+# Same for casks.
+for app in "${cask_app_list[@]}"; do
+  if brew list --cask "$app" &> /dev/null; then
+    brew upgrade --cask "$app"
   else
-    brew upgrade "$app"
+    brew install --cask "$app"
   fi
 done
