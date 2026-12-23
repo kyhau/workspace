@@ -14,23 +14,6 @@ alias docker-secret-list='docker secret list'
 alias docker-system-prune-a='docker system prune -a'
 
 ################################################################################
-# helm
-
-alias helm-install='helm install'
-alias helm-ls='helm ls'
-alias helm-ls-pending-='helm ls -a -A | grep -i pending'
-# helm uninstall kube-apps -n kube-apps
-alias helm-package='helm package'
-alias helm-repo-update='helm repo update'
-alias helm-rollback='helm rollback'
-alias helm-search-hub='helm search hub'
-alias helm-search-repo='helm search repo'
-alias helm-show-all='helm show all'
-alias helm-status='helm status'
-alias helm-uninstall='helm uninstall'
-alias helm-upgrade='helm upgrade'
-
-################################################################################
 # git / gh
 
 alias git-branch-default='gh repo view --json defaultBranchRef --jq .defaultBranchRef.name'
@@ -79,7 +62,7 @@ alias gh-oidc-thumbprint-for-audit-log='. ${WORKSPACE_REPO_HOME}/tools/github/ge
 
 alias gh-auth-login='gh auth login'
 alias gh-auth-logout='gh auth logout'
-alias gh-auth-setup-git='git auth setup-git'
+alias gh-auth-setup-git='gh auth setup-git'
 alias gh-auth-status='gh auth status'
 alias gh-auth-switch='gh auth switch'
 alias gh-login-current='gh api /user | jq .login'
@@ -100,51 +83,6 @@ alias git-auto-ci-all-changes='function _(){ if [[ -z "$1" ]] || [[ -z "$2" ]] ;
 # gitleaks
 
 alias gitleaks-detect='gitleaks detect --report-path gitleaks-report.json'
-
-################################################################################
-# go
-
-alias go-build='go build'
-alias go-clean-modcache='go clean -modcache'
-alias go-get-aws='go get github.com/aws/aws-sdk-go-v2 && go get github.com/aws/aws-sdk-go-v2'
-alias go-install='go install'
-alias go-mod-init='go mod init'
-alias go-mod-tidy='go mod tidy'
-alias go-run='go run'
-alias go-test='go test -v'
-
-################################################################################
-# k9s
-alias k9s-info='k9s info'
-alias k9s-readonly='k9s --readonly'
-
-################################################################################
-# kubectl
-alias kubectl-describe-configmap-n-kube-system-aws-auth='kubectl describe configmap -n kube-system aws-auth'
-alias kubectl-describe-pod='sh -c '\''kubectl describe pod "$@"'\'' _'
-alias kubectl-describe-secret-eks-admin='. ${WORKSPACE_REPO_HOME}/tools/kubernetes/kubectl_describe_secret_eks_admin.sh'
-alias kubectl-get-clusterrolebindings='kubectl get clusterrolebindings'
-alias kubectl-get-clusterroles='kubectl get clusterroles'
-alias kubectl-get-deployment='kubectl get deployment'
-alias kubectl-get-deployment-a='kubectl get deployment -A'
-alias kubectl-get-events='kubectl get events'
-alias kubectl-get-endpoints-a='kubectl get endpoints -A'
-alias kubectl-get-ingress='kubectl get ingress'
-alias kubectl-get-ingress-a='kubectl get ingress -A'
-alias kubectl-get-namespace='kubectl get namespace'
-alias kubectl-get-pods='kubectl get pods'
-alias kubectl-get-pods-a='kubectl get pods -A'
-alias kubectl-get-pods-o-wide='kubectl get pods -o wide'
-alias kubectl-get-pods-o-wide-a='kubectl get pods -o wide -A'
-alias kubectl-get-pods-show-labels='kubectl get pods --show-labels'
-alias kubectl-get-pods-show-labels-a='kubectl get pods --show-labels -A'
-alias kubectl-get-rolebindings-a='kubectl get rolebindings -A'
-alias kubectl-get-roles-a='kubectl get roles -A'
-alias kubectl-get-svc='kubectl get svc'
-alias kubectl-get-svc-a='kubectl get svc -A'
-alias kubectl-logs-aws-load-balancer-controller='kubectl logs -n kube-system deployment.apps/aws-load-balancer-controller'
-alias kubectl-logs-cluster-autoscaler='kubectl logs -n kube-system deployment.apps/cluster-autoscaler'
-alias kubectl-validate-yaml='kubectl create --dry-run --validate=true -f'
 
 ################################################################################
 # npm
@@ -170,13 +108,6 @@ alias nvm-use-system='nvm use system'
 alias nvm-which-current='nvm which current'
 
 ################################################################################
-# pip
-
-alias pip-list-not-required='pip list --not-required'
-alias pip-list-outdated='pip list --outdated'
-alias pip-upgrade-all='. ${WORKSPACE_REPO_HOME}/tools/python/run_pip_upgrade_all.sh'
-
-################################################################################
 # pre-commit
 
 alias pre-commit-install='pre-commit install'
@@ -189,22 +120,6 @@ alias pyenv-global-system='pyenv global system'
 alias pyenv-install-list='pyenv install --list'
 alias pyenv-versions='pyenv versions'
 alias pyenv-which='pyenv which'
-
-################################################################################
-# python
-
-alias python-zoneinfo-available-timezones='python3 -c "import zoneinfo; print(\"\n\".join(tz for tz in sorted(zoneinfo.available_timezones())))"'
-#alias python-timezones='python3 -c "import pytz;print(\"\n\".join(tz for tz in pytz.all_timezones))"'
-
-################################################################################
-# skaffold
-
-alias skaffold-apply='skaffold apply'
-alias skaffold-build='skaffold build'
-alias skaffold-deploy='skaffold deploy'
-alias skaffold-dev='skaffold dev'
-alias skaffold-render='skaffold render'
-alias skaffold-run='skaffold run'
 
 ################################################################################
 # trufflehog
@@ -225,7 +140,7 @@ alias yarn-upgrade='yarn upgrade'
 alias rm-cache='. ${WORKSPACE_REPO_HOME}/scripts/sh/cleanup_cache.sh'
 alias rm-cache-apt='sudo du -sh /var/cache/apt && sudo apt-get clean'
 alias rm-dev-env='. ${WORKSPACE_REPO_HOME}/scripts/sh/cleanup_dev_env.sh'
-alias rm-unpurged-packages="sudo apt purge $(dpkg --list | grep ^rc | awk '{ print $2; }')"
+alias rm-unpurged-packages='sudo apt purge $(dpkg --list | grep ^rc | awk '"'"'{ print $2; }'"'"')'
 
 ################################################################################
 # synk
@@ -275,7 +190,6 @@ alias update-pyenv='pyenv update'
 alias update-ncc='sudo npm i -g @vercel/ncc'
 alias update-nodejs='. ${WORKSPACE_REPO_HOME}/tools/nodejs/install_nodejs.sh'
 alias update-npm='sudo npm i -g npm@latest'
-alias update-npx='sudo npm i -g npx --force'
 alias update-nvm='. ${WORKSPACE_REPO_HOME}/tools/nodejs/install_nvm.sh'
 alias update-typescript='sudo npm i -g typescript && echo "INFO: tsc version: $(tsc --version)"'
 
@@ -325,9 +239,6 @@ alias k-timestamp2datetime='function _(){ if [[ -z "$1" ]]; then echo "Missing t
 ####
 # Linting
 
-alias k-black='black --line-length=99'
-# W605 Invalid escape sequence
-alias k-flake8='flake8 --ignore W605 --max-line-length 99'
 alias k-yamllint='yamllint -d "{extends: default, rules: {document-start: disable, line-length: disable, truthy: disable}}" -f parsable .'
 
 ####
@@ -367,5 +278,4 @@ alias k-add-registry-yarnpkg-to-etc-hosts='registryYarnpkgComIpAddress=$(host re
 
 alias k-cheatsheet-aws-network='browser https://github.com/kyhau/aws-notebook/blob/master/Networking.md'
 alias k-cheatsheet-docker='browser https://github.com/kyhau/docker-notebook/blob/master/README.md'
-alias k-cheatsheet-kubectl='browser https://kubernetes.io/docs/reference/kubectl/cheatsheet/'
 alias k-cheatsheet-python='browser https://github.com/gto76/python-cheatsheet/blob/master/README.md'

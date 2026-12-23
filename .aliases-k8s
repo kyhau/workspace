@@ -1,6 +1,6 @@
 #!/bin/bash
 # Set aliases for some generic scripts
-WORKSPACE_REPO_HOME="$(dirname "$(readlink -f "$0")")"
+WORKSPACE_REPO_HOME="$( cd "$( dirname "${BASH_SOURCE[0]:-$0}" )" >/dev/null 2>&1 && pwd )"
 
 alias k-cheatsheet-kubectl='browser https://kubernetes.io/docs/reference/kubectl/cheatsheet/'
 
@@ -8,7 +8,7 @@ alias k-cheatsheet-kubectl='browser https://kubernetes.io/docs/reference/kubectl
 # helm
 alias helm-install='helm install'
 alias helm-ls='helm ls'
-alias helm-ls-pending-='helm ls -a -A | grep -i pending'
+alias helm-ls-pending='helm ls -a -A | grep -i pending'
 alias helm-package='helm package'
 alias helm-repo-update='helm repo update'
 alias helm-rollback='helm rollback'
@@ -50,7 +50,7 @@ alias kubectl-get-svc='kubectl get svc'
 alias kubectl-get-svc-a='kubectl get svc -A'
 alias kubectl-logs-aws-load-balancer-controller='kubectl logs -n kube-system deployment.apps/aws-load-balancer-controller'
 alias kubectl-logs-cluster-autoscaler='kubectl logs -n kube-system deployment.apps/cluster-autoscaler'
-alias kubectl-validate-yaml='kubectl create --dry-run --validate=true -f'
+alias kubectl-validate-yaml='kubectl create --dry-run=client --validate=true -f'
 
 ################################################################################
 # skaffold

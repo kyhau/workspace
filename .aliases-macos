@@ -70,9 +70,9 @@ alias gh-oidc-thumbprint-for-actions='bash ${WORKSPACE_REPO_HOME}/tools/github/g
 alias gh-oidc-thumbprint-for-audit-log='bash ${WORKSPACE_REPO_HOME}/tools/github/get_github_oidc_thumbprint_for_audit_log.sh'
 
 alias gh-auth-login='gh auth login'
-alias gh-auth-setup-git='git auth setup-git'
+alias gh-auth-setup-git='gh auth setup-git'
 alias gh-auth-status='gh auth status'
-alias gh-switch='gh auth switch'
+alias gh-auth-switch='gh auth switch'
 alias gh-login-current='gh api /user | jq .login'
 
 alias gh-pr-create='gh pr create --assignee @me --fill'
@@ -91,18 +91,6 @@ alias git-auto-ci-all-changes='bash ${WORKSPACE_REPO_HOME}/tools/git/git-auto-ci
 # gitleaks
 
 alias gitleaks-detect='gitleaks detect --report-path gitleaks-report.json'
-
-################################################################################
-# go
-
-# alias go-build='go build'
-# alias go-clean-modcache='go clean -modcache'
-# alias go-get-aws='go get github.com/aws/aws-sdk-go-v2 && go get github.com/aws/aws-sdk-go-v2'
-# alias go-install='go install'
-# alias go-mod-init='go mod init'
-# alias go-mod-tidy='go mod tidy'
-# alias go-run='go run'
-# alias go-test='go test -v'
 
 ################################################################################
 # npm
@@ -159,7 +147,6 @@ alias yarn-upgrade='yarn upgrade'
 # rm-
 
 alias rm-cache='bash ${WORKSPACE_REPO_HOME}/scripts/sh/cleanup_cache.sh'
-alias rm-cache-apt='sudo du -sh /var/cache/apt && sudo apt-get clean'
 alias rm-dev-env='bash ${WORKSPACE_REPO_HOME}/scripts/sh/cleanup_dev_env.sh'
 
 ################################################################################
@@ -239,10 +226,8 @@ alias k-ip-in-range-check='python3 ${WORKSPACE_REPO_HOME}/tools/networking/is_ip
 # https://askubuntu.com/questions/430853/how-do-i-find-my-internal-ip-address
 alias k-ip-external='curl --silent http://checkip.amazonaws.com'
 # what your computer thinks its ip address is
-alias k-ip-local='bash ${WORKSPACE_REPO_HOME}/ubuntu/get_local_ip.sh'
+alias k-ip-local='ipconfig getifaddr en0'
 
 alias k-whatismy-ipaddress='browser https://whatismyipaddress.com/'
 alias k-whatismy-proxy='browser http://www.whatismyproxy.com/'
 
-alias k-disable-apt-ocsp-verification='bash ${WORKSPACE_REPO_HOME}/ubuntu/disable_apt_ocsp_verification.sh'
-alias k-reset-apt-ocsp-verification='bash ${WORKSPACE_REPO_HOME}/ubuntu/reset_apt_ocsp_verification.sh'
