@@ -9,7 +9,7 @@ Personal workspace repo: dev-environment setup scripts, shell aliases, install s
 | `.aliases-ubuntu` | Aliases for Ubuntu/WSL |
 | `.aliases-macos` | Aliases for macOS |
 | `.aliases-gh.yml` | `gh` CLI aliases, imported with `gh-aliases-reimport` |
-| `.aliases-k8s`, `.aliases-python` | Optional Kubernetes (helm, kubectl, skaffold) and Python aliases. Not sourced by the main alias files: source them from `~/.bashrc` or `~/.zshrc` only where needed |
+| `.aliases-k8s`, `.aliases-python`, `.aliases-go` | Optional Kubernetes (helm, kubectl, skaffold), Python and Go aliases. Not sourced by the main alias files: source them from `~/.bashrc` or `~/.zshrc` only where needed |
 | `macos/`, `ubuntu/`, `windows/` | Per-OS setup and maintenance scripts |
 | `tools/` | Install and helper scripts (git, github, kubernetes, nodejs, sec, ...) |
 | `scripts/` | General `sh` and `py` scripts |
