@@ -167,6 +167,7 @@ alias rm-dev-env='bash ${WORKSPACE_REPO_HOME}/scripts/sh/cleanup_dev_env.sh'
 alias snyk-code-test='snyk code test'
 alias snyk-monitor='snyk monitor -d -insecure --all-projects --fail-fast --strict-out-of-sync=true --detection-depth=6'
 alias snyk-test='snyk test --all-projects --fail-fast --detection-depth=6'
+alias snyk-run-all='bash ${WORKSPACE_REPO_HOME}/tools/sec/run-snyk.sh'
 
 ################################################################################
 # Update apps/packages
