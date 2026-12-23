@@ -17,7 +17,7 @@ choco install -y ^
   github-desktop ^
   notepadplusplus ^
   putty ^
-  python3 --version 3.10 -override --installarguments "'/quiet InstallAllUsers=1 TargetDir=c:\Python310'" ^
+  python3 --version 3.15 -override --installarguments "'/quiet InstallAllUsers=1 TargetDir=c:\Python315'" ^
   signal ^
   sysinternals --params "/InstallDir:C:\Sysinternals" ^
   vscode-insiders.install ^
