@@ -47,7 +47,7 @@ app_list=(
 )
 
 cask_app_list=(
-  cursor
+  grok-build-app  # Cursor (the cask was renamed from cursor)
   cursor-cli
   docker-desktop  # Docker Desktop (the cask was renamed from docker)
   github  # GitHub Desktop

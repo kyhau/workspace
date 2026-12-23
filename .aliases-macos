@@ -121,16 +121,6 @@ alias nvm-which-current='nvm which current'
 alias pre-commit-install='pre-commit install'
 
 ################################################################################
-# q
-
-alias q-agent-validate='q agent validate'
-alias q-agent-list='q agent list'
-alias q-chat-agent='q chat --agent'
-alias q-mcp-list='q mcp list'
-alias q-mcp-status='q mcp status --name'
-alias q-settings='q settings'
-
-################################################################################
 # trufflehog
 
 # alias trufflehog-filesystem='trufflehog filesystem'
@@ -172,8 +162,6 @@ alias update-dev-env='bash ${WORKSPACE_REPO_HOME}/macos/update-dev-env.sh'
 alias update-git-sizer='bash ${WORKSPACE_REPO_HOME}/tools/git/install_git_sizer.sh'
 
 alias update-typescript='sudo npm i -g typescript && echo "INFO: tsc version: $(tsc --version)"'
-
-alias update-q='q update'
 
 alias update-serverless='bash ${WORKSPACE_REPO_HOME}/tools/install_serverless.sh'
 
