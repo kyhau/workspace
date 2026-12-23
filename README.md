@@ -24,7 +24,7 @@
 - Set up Windows - install [Chocolatey](https://chocolatey.org) and some packages with [Init-chocolatey-windows.bat](./windows/chocolatey/Init-chocolatey-windows.bat)
 - [Set up WSL Ubuntu dev environment](./windows/WSL.md)
 - [Set up Docker Desktop WSL](./windows/Docker.md)
-- [Set up aliases](./.aliases)
+- [Set up aliases](./.aliases-ubuntu)
 
 ## Set up tools for specific development work
 - Set up VS Code with my settings and user snippets in [kyhau/vscode-configs](https://github.com/kyhau/vscode-configs)

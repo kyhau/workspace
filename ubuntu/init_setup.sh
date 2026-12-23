@@ -108,7 +108,7 @@ setup_workspace () {
   ln -sf ${WIN_USER_HOME}/.aws ${WSL_USER_HOME}/.aws
 
   ################################################################################
-  source ${WSL_USER_HOME}/workspaces/github/workspace/.aliases
+  source ${WSL_USER_HOME}/workspaces/github/workspace/.aliases-ubuntu
 }
 # setup_workspace
 
