@@ -1,7 +1,7 @@
 #!/bin/bash
 # Set aliases for some generic scripts
 
-WORKSPACE_REPO_HOME="$(dirname "$(readlink -f "$0")")"
+WORKSPACE_REPO_HOME="$( cd "$( dirname "${BASH_SOURCE[0]:-$0}" )" >/dev/null 2>&1 && pwd )"
 
 ################################################################################
 # codeql
@@ -200,13 +200,11 @@ alias k-grep='sh -c '\''grep -R --exclude-dir=.git --exclude-dir=cdk.out --exclu
 
 alias k-rename-files='python3 ${WORKSPACE_REPO_HOME}/scripts/py/rename_files.py'
 
-alias k-copy-rules='python3 ${WORKSPACE_REPO_HOME}/tools/rules-helper/copy_rules.py'
-
 ####
 # System
 
 alias k-du-hs='du -hs'
-alias k-du-h-max-depth-1='du -h --max-depth=1'
+alias k-du-h-max-depth-1='du -h -d 1'
 alias k-df-h='df -h'
 
 ####
@@ -214,7 +212,7 @@ alias k-df-h='df -h'
 
 alias k-oidc-thumbprint='bash ${WORKSPACE_REPO_HOME}/tools/oidc/get_oidc_thumbprint.sh'
 alias k-pem2crt='_func(){ openssl x509 -inform PEM -in "$1" -out $(basename "${1%.*}.crt"); }; _func'
-alias k-timestamp2datetime='function _(){ if [[ -z "$1" ]]; then echo "Missing timestamp"; else date -d@$1; fi; }; _'
+alias k-timestamp2datetime='function _(){ if [[ -z "$1" ]]; then echo "Missing timestamp"; else date -r $1; fi; }; _'
 
 ####
 # Linting
