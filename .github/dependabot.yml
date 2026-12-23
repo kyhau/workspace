@@ -1,24 +1,50 @@
 version: 2
+
 updates:
   - package-ecosystem: github-actions
-    directory: "/"
-    groups:
-      all-dependencies:
-        patterns:
-          - "*"
+    directory: /
     schedule:
       interval: weekly
+      day: monday
       time: "08:00"
       timezone: Australia/Melbourne
+    cooldown:
+      default-days: 5
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      github-actions-patch-minor:
+        patterns: ["*"]
+        update-types:
+          - patch
+          - minor
 
   - package-ecosystem: pip
-    directory: "/"
-    groups:
-      all-dependencies:
-        patterns:
-          - "*"
+    directories:
+      - /
+      - /tools/load_testing
     schedule:
       interval: weekly
-      time: "09:00"
+      day: monday
+      time: "08:00"
       timezone: Australia/Melbourne
-    open-pull-requests-limit: 1
+    cooldown:
+      semver-patch-days: 1
+      semver-minor-days: 5
+      semver-major-days: 14
+    commit-message:
+      prefix: fix(deps)
+      prefix-development: chore(deps)
+    groups:
+      pip-patch-minor:
+        patterns: ["*"]
+        update-types:
+          - patch
+          - minor
+      pip-security-patch-minors:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types:
+          - patch
+          - minor
+        dependency-type: production

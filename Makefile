@@ -10,7 +10,7 @@ install: ## Install required tools (black, flake8, yamllint)
 	@pip install black flake8 yamllint
 
 lint-yaml: ## Lint YAML files
-	@yamllint -d "{extends: default, rules: {document-start: disable, line-length: disable, truthy: disable}}" -f parsable .
+	@yamllint -c .github/linters/.yaml-lint.yml .
 
 lint-python: ## Lint Python code with flake8
 	@flake8 --max-line-length=99 --ignore=W605,E731,E203 tools/ scripts/
