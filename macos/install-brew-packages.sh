@@ -52,7 +52,7 @@ cask_app_list=(
   docker-desktop  # Docker Desktop (the cask was renamed from docker)
   github  # GitHub Desktop
   kiro-cli
-  lens
+  # lens
   visual-studio-code@insiders
   # windsurf  # Windsurf
 )
