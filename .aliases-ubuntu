@@ -232,6 +232,7 @@ alias rm-unpurged-packages="sudo apt purge $(dpkg --list | grep ^rc | awk '{ pri
 alias snyk-code-test='snyk code test'
 alias snyk-monitor='snyk monitor -d -insecure --all-projects --fail-fast --strict-out-of-sync=true --detection-depth=6'
 alias snyk-test='snyk test --all-projects --fail-fast --detection-depth=6'
+alias snyk-run-all='. ${WORKSPACE_REPO_HOME}/tools/sec/run-snyk.sh'
 
 ################################################################################
 # update
