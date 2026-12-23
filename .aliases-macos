@@ -64,6 +64,7 @@ alias gh-aliases='gh alias list'
 alias gh-aliases-reimport='gh alias import --clobber ${WORKSPACE_REPO_HOME}/.aliases-gh.yml'
 alias gh-extension-browse='gh extension browse'
 alias gh-extension-list='gh extension list'
+alias gh-extension-upgrade-all='gh extension upgrade --all'
 
 alias gh-api-rate-limit='gh api -H "Accept: application/vnd.github.v3+json" /rate_limit'
 alias gh-oidc-thumbprint-for-actions='bash ${WORKSPACE_REPO_HOME}/tools/github/get_github_oidc_thumbprint_for_actions.sh'
@@ -152,6 +153,8 @@ alias snyk-run-all='bash ${WORKSPACE_REPO_HOME}/tools/sec/run-snyk.sh'
 
 alias update-brew='brew update'
 alias update-brew-packages='brew upgrade && brew cleanup'
+
+alias update-gh-extensions='bash ${WORKSPACE_REPO_HOME}/tools/github/install_gh_extensions.sh'
 
 alias update-copilot-cli='npm install -g @github/copilot'
 

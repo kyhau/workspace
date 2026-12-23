@@ -14,6 +14,8 @@ Jump to
 ## GH CLI and Extensions
 
 - GH CLI multi-account switch https://gist.github.com/yermulnik/017837c01879ed3c7489cc7cf749ae47
+- Install the extensions listed in [install_gh_extensions.sh](install_gh_extensions.sh) with `update-gh-extensions`; upgrade them with `gh-extension-upgrade-all`
+- [gh-secure](https://github.com/GitHubSecurityLab/gh-secure) - Enable security features on a repository (`gh secure status` only reads)
 - [go-token](https://github.com/Link-/gh-token) - Create an installation access token for a GitHub app from your terminal
     - can be used as CLI tool or as GH CLI extension
 - [gh-gei](https://github.com/github/gh-gei) - GitHub Enterprise Importer CLI
