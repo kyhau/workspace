@@ -62,6 +62,7 @@ alias git-ls-files-untracked='git ls-files --others --exclude-standard'
 
 alias gh-aliases='gh alias list'
 alias gh-aliases-reimport='gh alias import --clobber ${WORKSPACE_REPO_HOME}/.aliases-gh.yml'
+alias gh-extension-browse='gh extension browse'
 alias gh-extension-list='gh extension list'
 
 alias gh-api-rate-limit='gh api -H "Accept: application/vnd.github.v3+json" /rate_limit'
