@@ -9,9 +9,14 @@ mkdir -p .github/
 cp $WORKSPACE_REPO_HOME/.github/dependabot.yml .github/dependabot.yml
 
 echo "================================================================================"
-echo "CheckPt: Add .github/workflow/dependabot-auto-approve-merge.yml"
+echo "CheckPt: Add .github/workflow/dependabot-auto-merge.yml"
 mkdir -p .github/workflows/
-cp $WORKSPACE_REPO_HOME/.github/workflows/dependabot-auto-approve-merge.yml .github/workflows/dependabot-auto-approve-merge.yml
+cp $WORKSPACE_REPO_HOME/.github/workflows/dependabot-auto-merge.yml .github/workflows/dependabot-auto-merge.yml
+
+echo "================================================================================"
+echo "CheckPt: Add .github/linters/.yaml-lint.yml"
+mkdir -p .github/linters/
+cp $WORKSPACE_REPO_HOME/.github/linters/.yaml-lint.yml .github/linters/.yaml-lint.yml
 
 echo "================================================================================"
 echo "CheckPt: Add .github/workflow/secrets-scan.yml"
